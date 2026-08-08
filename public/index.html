@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Financial Assistant - Node.js Telegram Simulator & Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation & User Profile -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">⚡</div>
+                <div class="brand-text">
+                    <h2>FinAnalyst Node</h2>
+                    <span class="badge">Express + Telegraf</span>
+                </div>
+            </div>
+
+            <!-- Ticker Tape -->
+            <div class="market-bar" id="marketBar">
+                <div class="market-item">S&P 500: <span class="green">+0.45%</span></div>
+                <div class="market-item">Nasdaq: <span class="green">+0.82%</span></div>
+                <div class="market-item">10Y Yield: <span>4.25%</span></div>
+            </div>
+
+            <!-- Profile Info -->
+            <div class="card profile-card">
+                <h3>👤 Profile & Preferences</h3>
+                <div class="profile-field">
+                    <span class="label">Role:</span>
+                    <span class="val" id="userRole">Finance Professional</span>
+                </div>
+                <div class="profile-field">
+                    <span class="label">Briefing Time:</span>
+                    <span class="val" id="userBriefingTime">08:30 AM</span>
+                </div>
+                <div class="profile-field">
+                    <span class="label">Connected:</span>
+                    <span class="val badge-success" id="userConnected">Gmail, Sheets, Calendar</span>
+                </div>
+            </div>
+
+            <!-- Active Watchlist -->
+            <div class="card watchlist-card">
+                <h3> Active Watchlist</h3>
+                <div class="watchlist-tags" id="watchlistContainer">
+                    <span class="tag">AAPL</span>
+                    <span class="tag">MSFT</span>
+                    <span class="tag">NVDA</span>
+                    <span class="tag">GOOGL</span>
+                </div>
+            </div>
+
+            <!-- Quick Proactive Actions -->
+            <div class="card actions-card">
+                <h3> Proactive Triggers</h3>
+                <button class="btn btn-primary" onclick="triggerMorningBriefing()"> Morning Market Briefing</button>
+                <button class="btn btn-secondary" onclick="triggerEveningSummary()"> Evening Market Recap</button>
+                <button class="btn btn-outline" onclick="resetOnboarding()"> Reset Onboarding</button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Simulator -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h3> Node.js Telegram Chat Simulator</h3>
+                    <p>Natural conversation powered by Express.js, Telegraf, yahoo-finance2 & Gemini AI</p>
+                </div>
+                <div class="status-indicator">
+                    <span class="dot"></span> Express Engine Active
+                </div>
+            </header>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="message assistant-message">
+                    <div class="avatar">⚡</div>
+                    <div class="bubble">
+                        👋 <strong>Welcome to your Node.js AI Financial Assistant!</strong><br><br>
+                        Ask questions naturally, compare valuation metrics, upload PDF 10-K reports or Excel models, or request morning market briefs.<br><br>
+                        <em>Type below or click one of the quick suggestions!</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Prompts Pill Bar -->
+            <div class="suggestions-bar">
+                <button onclick="sendQuickPrompt('Compare Microsoft and Google valuation and cloud revenue growth')"> Compare MSFT vs GOOGL</button>
+                <button onclick="sendQuickPrompt('What are the biggest market-moving events today?')"> Market Overview</button>
+                <button onclick="sendQuickPrompt('Tell me about Tesla')">⚡ Analyze TSLA (Ambiguity Check)</button>
+                <button onclick="sendQuickPrompt('Remind me 1 hour before Nvidia earnings call')">📅 Schedule Calendar Reminder</button>
+            </div>
+
+            <!-- Input Bar -->
+            <footer class="chat-input-bar">
+                <input type="file" id="fileInput" style="display: none;" onchange="handleFileUpload(event)">
+                <button class="icon-btn" onclick="document.getElementById('fileInput').click()" title="Attach PDF or CSV Spreadsheet">📎</button>
+                <button class="icon-btn" onclick="simulateVoiceNote()" title="Simulate Voice Note">🎙️</button>
+                <input type="text" id="userInput" placeholder="Ask a financial question, compare tickers, analyze models..." onkeypress="handleKeyPress(event)">
+                <button class="btn btn-send" onclick="sendMessage()">Send ➔</button>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
